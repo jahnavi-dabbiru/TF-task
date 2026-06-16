@@ -1,0 +1,355 @@
+<div class="section-background color-{{ section.settings.color_scheme }}"></div>
+<div
+  class="humann-product-cards spacing-style color-{{ section.settings.color_scheme }}"
+  style="{% render 'spacing-style', settings: section.settings %}"
+>
+  <div class="humann-product-cards__inner">
+    <div class="humann-product-cards__intro">
+      {% if section.settings.intro_heading != blank %}
+        <h2 class="humann-product-cards__intro-heading">
+          {{ section.settings.intro_heading | escape }}
+        </h2>
+      {% endif %}
+      {% if section.settings.intro_description != blank %}
+        <p class="humann-product-cards__intro-description">
+          {{ section.settings.intro_description | escape }}
+        </p>
+      {% endif %}
+    </div>
+    <div class="humann-product-cards__grid">
+      {% for block in section.blocks %}
+        <div class="humann-product-cards__card" {{ block.shopify_attributes }}>
+          {% if block.settings.image != blank %}
+            <div class="humann-product-cards__card-image">
+              {% assign card_sizes = '(min-width: 750px) 280px, 85vw' %}
+              {{
+                block.settings.image
+                | image_url: width: block.settings.image.width
+                | image_tag:
+                  sizes: card_sizes,
+                  widths: '280,375,550,750',
+                  loading: 'lazy',
+                  class: 'humann-product-cards__card-img',
+                  alt: block.settings.image.alt
+              }}
+            </div>
+          {% endif %}
+          <div class="humann-product-cards__card-content">
+            {% if block.settings.title != blank %}
+              <h3 class="humann-product-cards__card-title">
+                {{ block.settings.title | escape }}
+              </h3>
+            {% endif %}
+            {% if block.settings.description != blank %}
+              <p class="humann-product-cards__card-description">
+                {{ block.settings.description | escape }}
+              </p>
+            {% endif %}
+            {% if block.settings.button_text != blank %}
+              <div class="humann-product-cards__card-cta">
+                <a
+                  href="{{ block.settings.button_link | default: '#' }}"
+                  class="humann-product-cards__card-btn"
+                >
+                  {{ block.settings.button_text | escape }}
+                </a>
+              </div>
+            {% endif %}
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+</div>
+
+{% stylesheet %}
+  .humann-product-cards {
+    display: block;
+  }
+
+  .humann-product-cards__inner {
+    display: flex;
+    flex-direction: row;
+    gap: 10px;
+    padding: 0 24px;
+    align-items: stretch;
+  }
+
+  .humann-product-cards__intro {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    justify-content: center;
+    flex: 0 0 auto;
+    max-width: 563px;
+  }
+
+  .humann-product-cards__intro-heading {
+    font-family: var(--humann-heading-font);
+    font-weight: 500;
+    font-size: 32px;
+    line-height: 40px;
+    letter-spacing: 0;
+    color: #767676;
+    margin: 0;
+  }
+
+  .humann-product-cards__intro-description {
+    font-family: var(--humann-heading-font);
+    font-weight: 500;
+    font-size: 20px;
+    line-height: 24px;
+    letter-spacing: 0;
+    color: #767676;
+    margin: 0;
+    max-width: 432px;
+  }
+
+  .humann-product-cards__grid {
+    display: flex;
+    flex-direction: row;
+    gap: 10px;
+    flex: 1;
+    min-width: 0;
+  }
+
+  .humann-product-cards__card {
+    display: flex;
+    flex-direction: column;
+    border-radius: 16px;
+    overflow: hidden;
+    background-color: #F5F5F5;
+    flex: 1;
+    min-width: 0;
+  }
+
+  .humann-product-cards__card-image {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .humann-product-cards__card-img {
+    display: block;
+    width: 100%;
+    height: auto;
+    object-fit: cover;
+    aspect-ratio: 280 / 226;
+  }
+
+  .humann-product-cards__card-content {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 16px;
+    justify-content: flex-end;
+    flex: 1;
+  }
+
+  .humann-product-cards__card-title {
+    font-family: var(--humann-heading-font);
+    font-weight: 700;
+    font-size: 20px;
+    line-height: 24px;
+    letter-spacing: 0;
+    color: #414141;
+    margin: 0;
+  }
+
+  .humann-product-cards__card-description {
+    font-family: var(--humann-serif-font);
+    font-weight: 400;
+    font-size: 18px;
+    line-height: 24px;
+    letter-spacing: -0.5px;
+    color: #767676;
+    margin: 0;
+  }
+
+  .humann-product-cards__card-cta {
+    padding-block: 8px;
+  }
+
+  .humann-product-cards__card-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 28px;
+    font-family: var(--humann-cta-font);
+    font-weight: 400;
+    font-size: 14px;
+    line-height: 16px;
+    letter-spacing: 0.75px;
+    text-transform: uppercase;
+    text-decoration: none;
+    color: #414141;
+    background-color: transparent;
+    border: none;
+    padding: 8px 0;
+    cursor: pointer;
+    transition: opacity 0.2s ease;
+  }
+
+  .humann-product-cards__card-btn:hover {
+    opacity: 0.7;
+  }
+
+  @media screen and (max-width: 749px) {
+    .humann-product-cards__inner {
+      flex-direction: column;
+      padding: 0 16px;
+      gap: 24px;
+    }
+
+    .humann-product-cards__intro {
+      max-width: 100%;
+    }
+
+    .humann-product-cards__intro-heading {
+      font-size: 24px;
+      line-height: 30px;
+    }
+
+    .humann-product-cards__intro-description {
+      font-size: 16px;
+      line-height: 22px;
+    }
+
+    .humann-product-cards__grid {
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .humann-product-cards__card-img {
+      aspect-ratio: 16 / 10;
+    }
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Humann Product Cards",
+  "class": "section-wrapper",
+  "disabled_on": {
+    "groups": ["header", "footer"]
+  },
+  "blocks": [
+    {
+      "type": "card",
+      "name": "Product Card",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Card image"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title",
+          "default": "SuperBeets® Heart Chews"
+        },
+        {
+          "type": "textarea",
+          "id": "description",
+          "label": "Description",
+          "default": "Our signature product – supporting healthy blood pressure"
+        },
+        {
+          "type": "text",
+          "id": "button_text",
+          "label": "Button text",
+          "default": "SHOP NOW"
+        },
+        {
+          "type": "url",
+          "id": "button_link",
+          "label": "Button link"
+        }
+      ]
+    }
+  ],
+  "settings": [
+    {
+      "type": "header",
+      "content": "Introduction"
+    },
+    {
+      "type": "text",
+      "id": "intro_heading",
+      "label": "Heading",
+      "default": "Clinically tested daily supplements that taste good."
+    },
+    {
+      "type": "text",
+      "id": "intro_description",
+      "label": "Description",
+      "default": "Made in USA with globally source ingredients. About ingredients."
+    },
+    {
+      "type": "header",
+      "content": "Style"
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "Color scheme",
+      "default": "scheme-1"
+    },
+    {
+      "type": "header",
+      "content": "Padding"
+    },
+    {
+      "type": "range",
+      "id": "padding-block-start",
+      "label": "Top",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "default": 40
+    },
+    {
+      "type": "range",
+      "id": "padding-block-end",
+      "label": "Bottom",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "default": 40
+    }
+  ],
+  "presets": [
+    {
+      "name": "Humann Product Cards",
+      "blocks": [
+        {
+          "type": "card",
+          "settings": {
+            "title": "SuperBeets® Heart Chews",
+            "description": "Our signature product – supporting healthy blood pressure",
+            "button_text": "SHOP NOW"
+          }
+        },
+        {
+          "type": "card",
+          "settings": {
+            "title": "Cholesterol Health Daily",
+            "description": "For daily, results-driven cholesterol support",
+            "button_text": "SHOP NOW"
+          }
+        },
+        {
+          "type": "card",
+          "settings": {
+            "title": "SuperBeets® Heart Powders",
+            "description": "Heart healthy energy and healthy blood pressure support.",
+            "button_text": "SHOP NOW"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

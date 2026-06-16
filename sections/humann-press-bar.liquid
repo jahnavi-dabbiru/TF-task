@@ -1,0 +1,222 @@
+{% liquid
+  assign speed = section.settings.speed | default: 5
+  assign duration = 60 | divided_by: speed
+%}
+
+<div class="section-background color-{{ section.settings.color_scheme }}"></div>
+<div
+  class="humann-press-bar spacing-style color-{{ section.settings.color_scheme }}"
+  style="{% render 'spacing-style', settings: section.settings %}; --press-bar-duration: {{ duration }}s;"
+>
+  <div class="humann-press-bar__track">
+    <div class="humann-press-bar__content">
+      {% for block in section.blocks %}
+        <div class="humann-press-bar__item" {{ block.shopify_attributes }}>
+          {% if block.settings.quote_text != blank %}
+            <span class="humann-press-bar__quote">{{ block.settings.quote_text | escape }}</span>
+          {% endif %}
+          {% if block.settings.source_name != blank %}
+            <span class="humann-press-bar__source">{{ block.settings.source_name | escape }}</span>
+          {% endif %}
+        </div>
+      {% endfor %}
+    </div>
+    <div class="humann-press-bar__content" aria-hidden="true">
+      {% for block in section.blocks %}
+        <div class="humann-press-bar__item">
+          {% if block.settings.quote_text != blank %}
+            <span class="humann-press-bar__quote">{{ block.settings.quote_text | escape }}</span>
+          {% endif %}
+          {% if block.settings.source_name != blank %}
+            <span class="humann-press-bar__source">{{ block.settings.source_name | escape }}</span>
+          {% endif %}
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+</div>
+
+{% stylesheet %}
+  .humann-press-bar {
+    display: block;
+    padding-inline: 16px;
+  }
+
+  .humann-press-bar__track {
+    border-radius: 8px;
+    overflow: hidden;
+    padding: 12px 0;
+    display: flex;
+    gap: 48px;
+    width: max-content;
+    white-space: nowrap;
+  }
+
+  .humann-press-bar__content {
+    display: flex;
+    gap: 48px;
+    flex-shrink: 0;
+    min-width: max-content;
+  }
+
+  .humann-press-bar__item {
+    display: flex;
+    flex-direction: row;
+    gap: 2px;
+    align-items: flex-end;
+    flex-shrink: 0;
+  }
+
+  .humann-press-bar__quote {
+    font-family: var(--humann-serif-font);
+    font-weight: 400;
+    font-size: 20px;
+    line-height: 24px;
+    letter-spacing: -0.5px;
+    color: #414141;
+  }
+
+  .humann-press-bar__source {
+    font-family: var(--humann-heading-font);
+    font-weight: 500;
+    font-size: 16px;
+    line-height: 20px;
+    letter-spacing: 0;
+    color: #767676;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .humann-press-bar__track {
+      animation: humann-press-scroll var(--press-bar-duration, 30s) linear infinite;
+    }
+  }
+
+  @keyframes humann-press-scroll {
+    to {
+      transform: translateX(calc(-50% - 24px));
+    }
+  }
+
+  @media screen and (max-width: 749px) {
+    .humann-press-bar__quote {
+      font-size: 16px;
+      line-height: 20px;
+    }
+
+    .humann-press-bar__source {
+      font-size: 14px;
+      line-height: 18px;
+    }
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Humann Press Bar",
+  "class": "section-wrapper",
+  "disabled_on": {
+    "groups": ["header", "footer"]
+  },
+  "blocks": [
+    {
+      "type": "quote",
+      "name": "Quote",
+      "settings": [
+        {
+          "type": "text",
+          "id": "quote_text",
+          "label": "Quote text"
+        },
+        {
+          "type": "text",
+          "id": "source_name",
+          "label": "Source name"
+        }
+      ]
+    }
+  ],
+  "settings": [
+    {
+      "type": "range",
+      "id": "speed",
+      "label": "Scroll speed",
+      "min": 1,
+      "max": 20,
+      "step": 1,
+      "default": 5
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "Color scheme",
+      "default": "scheme-1"
+    },
+    {
+      "type": "header",
+      "content": "Padding"
+    },
+    {
+      "type": "range",
+      "id": "padding-block-start",
+      "label": "Top",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "default": 8
+    },
+    {
+      "type": "range",
+      "id": "padding-block-end",
+      "label": "Bottom",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "default": 8
+    }
+  ],
+  "presets": [
+    {
+      "name": "Humann Press Bar",
+      "blocks": [
+        {
+          "type": "quote",
+          "settings": {
+            "quote_text": "\"If you're serious about cardiovascular health, this belongs in your routine.\"",
+            "source_name": "– Financial Times"
+          }
+        },
+        {
+          "type": "quote",
+          "settings": {
+            "quote_text": "\"Unlike any other supplement out there.\"",
+            "source_name": "– Forbes"
+          }
+        },
+        {
+          "type": "quote",
+          "settings": {
+            "quote_text": "\"Not a shortcut, but a genuine addition to a heart-healthy lifestyle.\"",
+            "source_name": "– Men's Health"
+          }
+        },
+        {
+          "type": "quote",
+          "settings": {
+            "quote_text": "\"The science speaks for itself.\"",
+            "source_name": "– Financial Times"
+          }
+        },
+        {
+          "type": "quote",
+          "settings": {
+            "quote_text": "\"It's a game changer.\"",
+            "source_name": "– Financial Times"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}
